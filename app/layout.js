@@ -10,6 +10,7 @@ import Cursor from "@/components/ui/Cursor";
 import TouchFocus from "@/components/ui/TouchFocus";
 import ScrollProgress from "@/components/ui/ScrollProgress";
 import GLStage from "@/components/webgl/GLStage";
+import SlowGate from "@/components/dev/SlowGate"; // TEMPORARY slowdown — delete this line + <SlowGate /> to remove
 import { introHeadScript } from "@/lib/intro";
 import { site } from "@/data/site";
 import { KEYWORDS, OG_IMAGE, SITE_URL, structuredData } from "@/lib/seo";
@@ -107,6 +108,7 @@ export default function RootLayout({ children }) {
         />
       </head>
       <body className="font-sans">
+        <SlowGate />
         <div className="intro-curtain" aria-hidden="true" />
         {/* The site's only WebGL context. Draws behind the chrome and only
             inside the boxes that registered with it. */}
